@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 import Layout from './components/layout/Layout';
+import Hero from './components/sections/Hero';
 
 function App() {
   useEffect(() => {
@@ -30,11 +31,9 @@ function App() {
 
   return (
     <Layout>
-      <div className="flex items-center justify-center min-h-screen">
-        <h1 className="text-4xl font-bold md:text-6xl tracking-tighter text-accent">
-          INITIALIZING DATA...
-        </h1>
-      </div>
+      <Hero />
+      {/* We add extra height to demonstrate scroll parallax */}
+      <div className="h-screen bg-black"></div>
     </Layout>
   );
 }
