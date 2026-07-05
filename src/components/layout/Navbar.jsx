@@ -33,7 +33,7 @@ export default function Navbar() {
               className="relative p-2 text-sm font-medium tracking-wide uppercase transition-colors text-white-dim hover:text-white font-mono cursor-none group"
             >
               {link.title}
-              <span className="absolute bottom-0 left-1/2 w-0 h-[1px] bg-accent transition-all duration-300 ease-out group-hover:w-full group-hover:left-0"></span>
+              <span className="absolute bottom-0 left-1/2 w-0 h-px bg-accent transition-all duration-300 ease-out group-hover:w-full group-hover:left-0"></span>
             </a>
           </Magnetic>
         ))}

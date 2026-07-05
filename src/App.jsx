@@ -2,6 +2,12 @@ import { useEffect } from 'react';
 import Lenis from 'lenis';
 import Layout from './components/layout/Layout';
 import Hero from './components/sections/Hero';
+import About from './components/sections/About';
+import Skills from './components/sections/Skills';
+import Projects from './components/sections/Projects';
+import Services from './components/sections/Services';
+import Testimonials from './components/sections/Testimonials';
+import Contact from './components/sections/Contact';
 
 function App() {
   useEffect(() => {
@@ -32,8 +38,12 @@ function App() {
   return (
     <Layout>
       <Hero />
-      {/* We add extra height to demonstrate scroll parallax */}
-      <div className="h-screen bg-black"></div>
+      <About />
+      <Skills />
+      <Projects />
+      <Services />
+      <Testimonials />
+      <Contact />
     </Layout>
   );
 }
