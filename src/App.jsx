@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import gsap from 'gsap';
 import Lenis from 'lenis';
+import Layout from './components/layout/Layout';
 
 function App() {
   useEffect(() => {
@@ -23,39 +23,19 @@ function App() {
     }
     requestAnimationFrame(raf);
 
-    // Custom Cursor Logic
-    const cursor = document.getElementById('cursor');
-    const follower = document.getElementById('cursor-follower');
-
-    const moveCursor = (e) => {
-      gsap.to(cursor, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.1,
-        ease: 'power2.out',
-      });
-      gsap.to(follower, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.3,
-        ease: 'power2.out',
-      });
-    };
-
-    window.addEventListener('mousemove', moveCursor);
-
     return () => {
-      window.removeEventListener('mousemove', moveCursor);
       lenis.destroy();
     };
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white flex items-center justify-center">
-      <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-accent">
-        INITIALIZING DATA...
-      </h1>
-    </div>
+    <Layout>
+      <div className="flex items-center justify-center min-h-screen">
+        <h1 className="text-4xl font-bold md:text-6xl tracking-tighter text-accent">
+          INITIALIZING DATA...
+        </h1>
+      </div>
+    </Layout>
   );
 }
 
