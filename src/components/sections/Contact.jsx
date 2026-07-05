@@ -1,53 +1,54 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import Magnetic from '../ui/Magnetic';
 
 export default function Contact() {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start end', 'end end']
+    offset: ['start end', 'end start']
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], ['-20%', '0%']);
+  // Moves the marquee horizontally as you scroll down
+  const x = useTransform(scrollYProgress, [0, 1], ['0%', '-50%']);
 
   return (
-    <section id="contact" ref={containerRef} className="relative w-full bg-black min-h-screen flex flex-col justify-end overflow-hidden pb-12">
-      <motion.div style={{ y }} className="w-full max-w-7xl px-4 mx-auto flex flex-col justify-end h-full mt-32">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="w-3 h-3 rounded-full bg-accent animate-pulse" />
-          <p className="text-sm tracking-widest uppercase text-white-dim font-mono">Available for freelance opportunities</p>
+    <section id="contact" ref={containerRef} className="relative w-full min-h-screen bg-accent flex flex-col justify-between overflow-hidden text-black pt-24 pb-8">
+      
+      {/* Massive Scrolling Marquee */}
+      <div className="relative flex whitespace-nowrap border-y-2 border-black py-4 mt-12 w-[200vw]">
+        <motion.div style={{ x }} className="flex gap-8">
+          <h2 className="text-[25vw] font-display font-bold uppercase leading-[0.8] tracking-tighter">
+            COLLABORATE LET'S COLLABORATE LET'S COLLABORATE LET'S
+          </h2>
+        </motion.div>
+      </div>
+
+      {/* CTA Box */}
+      <div className="flex flex-col items-center justify-center flex-1 px-4 text-center mt-12">
+        <h3 className="max-w-2xl text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight font-body leading-tight">
+          Have a project in mind? Let's create something extraordinary together.
+        </h3>
+        
+        <button className="mt-12 px-6 py-3 text-sm font-bold tracking-widest uppercase bg-white text-black border-2 border-black flex items-center gap-3 cursor-none hover:bg-black hover:text-white transition-colors">
+          GET IN TOUCH <span className="text-lg">↗</span>
+        </button>
+      </div>
+
+      {/* Footer Info */}
+      <div className="flex justify-between items-end px-8 mt-12 text-xs font-bold font-mono uppercase tracking-widest">
+        <div className="flex flex-col gap-1 text-left">
+          <span>© {new Date().getFullYear()} — HUGO BARON</span>
+          <span>ALL RIGHTS RESERVED</span>
         </div>
-
-        <h2 className="text-[12vw] leading-[0.8] tracking-tighter font-bold uppercase font-display text-white hover:text-accent transition-colors duration-500 cursor-none inline-block">
-          Let's Talk
-        </h2>
-
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mt-20 border-t border-white/10 pt-12">
-          <div className="flex gap-12 mb-12 md:mb-0">
-            <div className="flex flex-col gap-4">
-              <h4 className="text-xs tracking-widest uppercase text-white-dim font-mono">Socials</h4>
-              <div className="flex flex-col gap-2">
-                <Magnetic intensity={0.2}><a href="#" className="text-xl font-display font-medium text-white hover:text-accent transition-colors cursor-none">Twitter</a></Magnetic>
-                <Magnetic intensity={0.2}><a href="#" className="text-xl font-display font-medium text-white hover:text-accent transition-colors cursor-none">LinkedIn</a></Magnetic>
-                <Magnetic intensity={0.2}><a href="#" className="text-xl font-display font-medium text-white hover:text-accent transition-colors cursor-none">GitHub</a></Magnetic>
-              </div>
-            </div>
-            <div className="flex flex-col gap-4">
-              <h4 className="text-xs tracking-widest uppercase text-white-dim font-mono">Contact</h4>
-              <div className="flex flex-col gap-2">
-                <Magnetic intensity={0.2}><a href="mailto:hello@example.com" className="text-xl font-display font-medium text-white hover:text-accent transition-colors cursor-none">hello@example.com</a></Magnetic>
-                <Magnetic intensity={0.2}><a href="tel:+1234567890" className="text-xl font-display font-medium text-white hover:text-accent transition-colors cursor-none">+1 234 567 890</a></Magnetic>
-              </div>
-            </div>
-          </div>
-
-          <div className="text-sm font-mono text-white-dim flex flex-col items-start md:items-end gap-2">
-            <p>© {new Date().getFullYear()} Echofolio.</p>
-            <p>Designed & Developed with ♥</p>
-          </div>
+        
+        <div className="text-black/60 hidden md:block">
+          MADE BY / AMINE Z.
         </div>
-      </motion.div>
+        
+        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="px-4 py-2 border-2 border-black bg-white hover:bg-black hover:text-white transition-colors flex items-center gap-2 cursor-none">
+          BACK TO TOP <span>^</span>
+        </button>
+      </div>
     </section>
   );
 }
